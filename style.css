@@ -2,7 +2,7 @@
     /* LOS DOS COLORES DE LA INVITACIÓN: cambiando estos, cambia todo (el confeti y el cuadrillé son imágenes) */
     --celeste:#f9c4cb;         /* faltan, botones y pie */
     --celeste-letra:#f4cdd1;   /* el mismo celeste, más fuerte, para que se lean la fecha y los textos sobre blanco */
-    --verde:#e2e4c9;           /* nube del formulario y nombre del final */
+    --verde:#dee1b4;           /* nube del formulario y nombre del final */
 
     --color-principal:#fefdfa;
     --color-secundario:var(--celeste);
