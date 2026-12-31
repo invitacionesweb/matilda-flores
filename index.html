@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="style.css">
+     <!--icons-->
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.6.0/font/bootstrap-icons.css" integrity="sha384-7ynz3n3tAGNUYFZD3cWe5PDcE36xj85vyFkawcF6tIwxvIecqKvfwLiaFdizhPpN" crossorigin="anonymous">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schoolbell&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<title>MATILDA</title>
+</head>
+<body>
+    <header>
+        <div class="header-info">
+            <div data-aos="fade-up" class="infoimportante">
+                <img src="./img/face.png" alt="">
+                <a class="boton" target="_blank"  href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Cumple+de+Matilda&amp;dates=20270131T190000%2F20270131T220000&amp;ctz=America%2FArgentina%2FBuenos_Aires&amp;location=Sal%C3%B3n+meeting+eventos+-+Sarmiento+1273+Santiago+del+Estero+capital">AGENDAR</a>
+            </div>
+       </div>
+    </header>
+    <div data-aos="fade-in" class="countdown">
+      <p>FALTAN:</p>
+      <div id="clock"></div>
+      <script>
+const getRemainTime = deadline => {
+    let now = new Date(),
+        remainTime = (new Date(deadline) - now + 1000) / 1000,
+        remainSeconds = ('0' + Math.floor(remainTime % 60)).slice(-2),
+        remainMinutes = ('0' + Math.floor(remainTime / 60 % 60)).slice(-2),
+        remainHours = ('0' + Math.floor(remainTime / 3600 % 24)).slice(-2),
+        remainDays = Math.floor(remainTime / (3600 * 24));
+
+    return {
+        remainTime,
+        remainSeconds,
+        remainMinutes,
+        remainHours,
+        remainDays
+    }
+    };
+
+const countdown = (deadline, elem, finalMessage ) => {
+    const el = document.getElementById(elem);
+
+    const timerUpdate = setInterval ( () => {
+        let t = getRemainTime(deadline);
+        el.innerHTML = `${t.remainDays} Días ${t.remainHours}hs ${t.remainMinutes}m ${t.remainSeconds}s`
+
+        if (t.remainTime <= 1) {
+            clearInterval(timerUpdate);
+            el.innerHTML = finalMessage;
+        }
+    },1000)
+};
+
+
+countdown('2027-01-30T10:00:00-03:00', 'clock', '¡LLEGÓ EL DÍA!')
+      </script>
+  </div>
+    <!-- FECHA: cambiá el día y el mes acá. El dibujo del medio es figuras/icon-4.png -->
+    <div class="fecha">
+      <p>DOMINGO 31</p>
+      <img src="./figuras/icon-4.png" alt="">
+      <p>DE ENERO</p>
+    </div>
+    <!-- FRASE: si la familia no pide frase, borrá esta línea -->
+    <p class="frase sube">HACE UN AÑO NUESTRA PEQUEÑA LLEGÓ PARA CAMBIARNOS LA VIDA, QUEREMOS CELEBRAR SU PRIMER CUMPLEAÑOS EN FAMILIA ESTE MOMENTO TAN ESPECIAL.</p>
+    <div class="galeria">
+      <img class="f1" src="./img/1.png" alt="foto">
+      <img class="f2" src="./img/1.png" alt="foto">
+      <img class="f3" src="./img/1.png" alt="foto">
+      <img class="f4" src="./img/1.png" alt="foto">
+    </div>
+
+    <!-- DÓNDE: el dibujo de arriba queda apoyado entre la foto y el cuadrillé.
+         Si es un solo evento, borrá un <div class="segundo-lugar"> completo -->
+    <div class="segundo">
+      <img class="icono asomado" src="./figuras/icon-1.png" alt="">
+      <div class="segundo-lugar">
+              <p data-aos="fade-up"> TE ESPERAMOS PARA FESTEJAR <br>MI BAUTISMO<br><br>
+        🎉 SÁBADO 30 DE ENERO  <br>⏰ A LAS 10 HS <br> 📍PARROQUIA SAN JUAN DIEGO AV<br> MIS PADRINOS SON: FERNANDA Y MARCOS<br>  HACÉ CLICK PARA SABER CÓMO LLEGAR</p>
+      <a  data-aos="fade-up" class="boton2" target="_blank"  href="https://www.google.com/maps/search/?api=1&amp;query=parroquia%20San%20Juan%20Diego%20Av">CÓMO LLEGAR</a>
+      </div>
+      <div class="segundo-lugar">
+              <p data-aos="fade-up"> Y TAMBIÉN FESTEJAREMOS JUNTOS <br>MI PRIMER AÑITO<br><br>
+        🎉 31 DE ENERO  <br>⏰ DE 19 A 22 HS <br> 📍SALÓN MEETING EVENTOS<br><br>  HACÉ CLICK PARA SABER CÓMO LLEGAR</p>
+      <a  data-aos="fade-up" class="boton2" target="_blank"  href="https://www.google.com/maps/search/?api=1&amp;query=Sal%C3%B3n%20meeting%20eventos%20-%20Sarmiento%201273%20Santiago%20del%20Estero%20capital">CÓMO LLEGAR</a>
+      </div>
+    </div>
+    <!-- UNA FOTO: en el celular se ve una sola, grande -->
+    <div class="galeria">
+      <img class="f1" src="./img/2.png" alt="foto">
+      <img class="f2" src="./img/2.png" alt="foto">
+      <img class="f3" src="./img/2.png" alt="foto">
+      <img class="f4" src="./img/2.png" alt="foto">
+    </div>
+
+
+
+    <!-- ¿VENÍS?: las respuestas se guardan solas en tu planilla de Google Sheets.
+         Pegá el link de la planilla (termina en /exec) entre las comillas de data-planilla.
+         Mientras esté vacío, el formulario es una prueba y no guarda nada.
+         data-nombre: el nombre del cumpleañero. El dibujo que aparece al enviar está abajo, en <div class="envio"> -->
+    <section class="venis">
+      <svg class="nube" viewBox="0 0 698 86" preserveAspectRatio="none" aria-hidden="true"><path d="M0 71Q22 74 45 83Q92 18 187 18Q255 20 311 57Q395 0 510 0Q612 3 698 50V87H0Z"/></svg>
+      <div class="venis-fondo">
+        <h2 class="sube">¿Venís?</h2>
+        <p class="sube">Confirmá asistencia con mi mamá antes del 20.01.2027</p>
+        <form id="asistencia" data-planilla="https://script.google.com/macros/s/AKfycbzLFlh_wCpCKh7az2ORo8LHb-D6f1E6pMJEMc1wBcTut0ly49BxctOKNHXF0W2erYTdFw/exec" data-nombre="Matilda">
+          <label class="sube"><span>Nombre y apellido</span>
+            <input name="nombre" type="text" autocomplete="name" maxlength="80" required>
+          </label>
+          <!-- Cuántos van: para sumar un círculo, copiá un renglón y cambiá los dos números -->
+          <fieldset class="sube">
+            <legend>¿Con cuántas personas<br>asistís?</legend>
+            <div class="circulos">
+              <label><input type="radio" name="personas" value="1" required><span>1</span></label>
+              <label><input type="radio" name="personas" value="2"><span>2</span></label>
+              <label><input type="radio" name="personas" value="3"><span>3</span></label>
+              <label><input type="radio" name="personas" value="4"><span>4</span></label>
+              <label><input type="radio" name="personas" value="5"><span>5</span></label>
+            </div>
+          </fieldset>
+          <label class="sube"><span>Dejale un mensaje a Matilda</span>
+            <textarea name="mensaje" rows="3" maxlength="500"></textarea>
+          </label>
+          <button class="sube" type="submit">Enviar</button>
+          <p class="aviso" role="status"></p>
+        </form>
+        <!-- AL ENVIAR: el dibujo salta mientras carga y después aparece el gracias -->
+        <div class="envio" role="status" tabindex="-1" hidden>
+          <img src="./figuras/icon-2.png" alt="">
+          <p></p>
+        </div>
+      </div>
+      <svg class="nube nube-abajo" viewBox="0 0 698 102" preserveAspectRatio="none" aria-hidden="true"><path d="M0-1H698V37Q632 101 556 101Q460 99 374 17Q322 58 270 58Q200 56 140 0Q75 51 0 55Z"/></svg>
+    </section>
+
+    <!-- CIERRE: la foto de la polaroid es img/3.png -->
+    <section class="cierre">
+      <div class="polaroid-lugar sube">
+        <div class="polaroid"><img src="./img/3.png" alt="foto"></div>
+        <img class="icono icono-arriba" src="./figuras/icon-2.png" alt="">
+        <img class="icono icono-abajo" src="./figuras/icon-1.png" alt="">
+      </div>
+      <p class="nombre-final sube">Matilda</p>
+      <h2 class="sube">¡No faltes!</h2>
+    </section>
+
+      <div class="audiodiv">
+        <audio id="myAudio" preload="none">
+            <source src="./FCMELODICO.mp3" type="audio/mpeg">
+        </audio>
+        <div id="playPauseBtn" class="play">
+            <img src="./figuras/notamusical.png" alt="Icono de música">
+        </div>
+      </div>
+
+      <footer>
+        <div class="contenido">
+          <div>
+            <img src="./figuras/logo.png" alt="">
+          </div>
+         <div>
+             <p>Hecho con &hearts; <br>
+             &#169; <b>VOY!</b>, invitaciones web.
+             <br> Todos los derechos reservados.</p>
+         </div>
+         <div class="contenido-list">
+             <ul>
+                 <li><a target="_blank" href="https://www.instagram.com/voyinvitacionesweb/" aria-label="Instagram"><i class="bi bi-instagram"></i></a></li>
+                 <li><a target="_blank" href="https://wa.me/5491162047926" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a></li>
+               </ul>
+         </div>
+        </div>
+     </footer>
+      <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const audio = document.getElementById("myAudio");
+        const playOnScroll = () => {
+          audio.play().catch(e => {
+            console.warn("El navegador bloqueó la reproducción automática", e);
+          });
+          document.removeEventListener("scroll", playOnScroll);
+        };
+        document.addEventListener("scroll", playOnScroll);
+      });
+    </script>
+     <script src="./reproductor.js"></script>
+     <script src="./animaciones.js"></script>
+     <script src="./formulario.js"></script>
+     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+     <script>
+      if (window.AOS) AOS.init();
+  </script>
+</body>
+</html>
